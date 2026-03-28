@@ -1,0 +1,273 @@
+/*
+ * AI Prompt Suggestion: "Create a minimalist CSS stylesheet using CSS variables for a muted monochrome theme. Ensure generous whitespace, responsive flexbox layouts, and a clean, app-like UI without external libraries."
+ * Edge Case Handling: 'visually-hidden' class added for screen-reader-only text. Handling standard sizing constraints for mobile views.
+ * Improvement Suggestion: Implement a CSS dark mode system utilizing `@media (prefers-color-scheme: dark)` and CSS variables overlay.
+ */
+
+:root {
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-primary: #212529;
+    --text-muted: #6c757d;
+    --accent: #495057;
+    --accent-light: #e9ecef;
+    --highlight: #228be6;
+    --good-tune: #40c057;
+    --bad-tune: #fa5252;
+    --border-radius: 12px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --font-family: system-ui, -apple-system, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    padding: 2rem 1.5rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid var(--accent-light);
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    background-color: var(--accent-light);
+    padding: 0.35rem;
+    border-radius: var(--border-radius);
+}
+
+.tab-button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.75rem 0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-button.active {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    box-shadow: var(--shadow);
+}
+
+main {
+    flex: 1;
+    padding: 2rem 1.5rem;
+    overflow-y: auto;
+}
+
+/* Panel Layouts */
+.panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+.panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tuner Styles */
+.tuner-ui {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.note-display {
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.cents-display, .freq-display {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.meter-container {
+    margin-top: 2rem;
+    position: relative;
+    width: 100%;
+    height: 60px;
+    border-top: 2px solid var(--accent-light);
+}
+
+.tuning-needle {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    height: 40px;
+    background-color: var(--accent);
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(0deg);
+    transition: transform 0.1s linear, background-color 0.2s ease;
+}
+
+.tuning-needle.perfect {
+    background-color: var(--good-tune);
+}
+
+.meter-marks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.manual-mode {
+    text-align: center;
+}
+
+.manual-mode h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+.string-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.string-buttons button {
+    background: var(--bg-color);
+    border: 1px solid var(--accent-light);
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.string-buttons button:hover, .string-buttons button.active {
+    background-color: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.status-message {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.status-message.error {
+    color: var(--bad-tune);
+}
+
+/* Metronome specific */
+.metronome-ui { text-align: center; }
+.beat-indicator-container { height: 80px; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; }
+.beat-indicator { width: 50px; height: 50px; border-radius: 50%; background-color: var(--accent-light); transition: background-color 0.1s; }
+.beat-indicator.pulse { background-color: var(--highlight); }
+.beat-indicator.pulse-accent { background-color: var(--good-tune); }
+
+.bpm-display { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
+.bpm-display button { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--accent-light); font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+#bpm-value { font-size: 3rem; font-weight: 700; }
+.bpm-label { color: var(--text-muted); }
+
+.slider-container input[type="range"] { width: 100%; margin-bottom: 2rem; }
+.time-sig-selector { margin-top: 2rem; display: flex; justify-content: center; align-items: center; gap: 1rem; }
+.time-sig-selector select { padding: 0.5rem; border-radius: 6px; border: 1px solid var(--accent-light); }
+
+/* Chords specific */
+.search-container { margin-bottom: 1.5rem; }
+.chord-results { display: grid; gap: 1rem; }
+.placeholder-text { text-align: center; color: var(--text-muted); padding: 2rem 0; }
+.chord-card { padding: 1.5rem; border: 1px solid var(--accent-light); border-radius: var(--border-radius); display: flex; flex-direction: column; align-items: center; }
+.chord-name { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+.chord-diagram { position: relative; margin-bottom: 1rem; background: transparent; width: 140px; height: 180px; }
+.chord-play-btn { background: var(--accent-light); border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+.chord-play-btn:hover { background: var(--accent); color: white; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+}
+
+/* Form & Input Resets */
+input[type="text"], input[type="range"] {
+    width: 100%;
+}
+input[type="text"] {
+    padding: 1rem;
+    border: 1px solid var(--accent-light);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+}
+
+.primary-btn {
+    background: var(--text-primary);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius);
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+}
+.secondary-btn {
+    background: var(--accent-light);
+    color: var(--text-primary);
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius);
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1rem;
+}

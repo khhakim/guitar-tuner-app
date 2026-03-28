@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guitar Tuner</title>
+    <!-- 
+      AI Prompt Suggestion: "Generate a minimalist HTML5 layout for a Guitar Tuner app with three tabs: Tuner, Chords, and Metronome. Include semantic tags and ARIA roles for accessibility."
+      Edge Case Handling: Viewport scaling set to generic 1.0; no special fonts to prevent loading pop-in (system fonts used).
+      Improvement Suggestion: Add a manifest.json and service worker for PWA offline installation.
+    -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Guitar Tuner</h1>
+            <nav role="tablist" class="tabs">
+                <button role="tab" aria-selected="true" aria-controls="tuner-panel" id="tab-tuner"
+                    class="tab-button active">Tuner</button>
+                <button role="tab" aria-selected="false" aria-controls="chords-panel" id="tab-chords"
+                    class="tab-button">Chords</button>
+                <button role="tab" aria-selected="false" aria-controls="metronome-panel" id="tab-metronome"
+                    class="tab-button">Metronome</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Tuner Panel -->
+            <section role="tabpanel" id="tuner-panel" aria-labelledby="tab-tuner" class="panel active">
+                <div class="tuner-ui">
+                    <div id="note-display" class="note-display" aria-live="polite">--</div>
+                    <div class="cents-display">Cents: <span id="cents-value">0</span></div>
+                    <div class="freq-display"><span id="freq-value">0.0</span> Hz</div>
+                    <div class="meter-container">
+                        <div id="tuning-needle" class="tuning-needle"></div>
+                        <div class="meter-marks">
+                            <span>Flat</span>
+                            <span>Target</span>
+                            <span>Sharp</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="manual-mode">
+                    <h3>Manual Pitch Reference</h3>
+                    <div class="string-buttons" role="group" aria-label="Manual String Selection">
+                        <button data-freq="82.41">E2</button>
+                        <button data-freq="110.00">A2</button>
+                        <button data-freq="146.83">D3</button>
+                        <button data-freq="196.00">G3</button>
+                        <button data-freq="246.94">B3</button>
+                        <button data-freq="329.63">E4</button>
+                    </div>
+                </div>
+
+                <div id="mic-status" class="status-message">Click around to start audio...</div>
+            </section>
+
+            <!-- Chords Panel -->
+            <section role="tabpanel" id="chords-panel" aria-labelledby="tab-chords" class="panel hidden">
+                <div class="chords-ui">
+                    <div class="search-container">
+                        <label for="chord-search" class="visually-hidden">Search Chords</label>
+                        <input type="text" id="chord-search" placeholder="Search chords (e.g. C, G7, F#m)...">
+                    </div>
+
+                    <div id="chord-results" class="chord-results">
+                        <div class="placeholder-text">Type a chord to see the diagram</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Metronome Panel -->
+            <section role="tabpanel" id="metronome-panel" aria-labelledby="tab-metronome" class="panel hidden">
+                <div class="metronome-ui">
+                    <div class="beat-indicator-container">
+                        <div id="beat-indicator" class="beat-indicator"></div>
+                    </div>
+
+                    <div class="bpm-display">
+                        <button id="bpm-minus" aria-label="Decrease BPM">−</button>
+                        <span id="bpm-value" role="timer" aria-live="polite">120</span> <span
+                            class="bpm-label">BPM</span>
+                        <button id="bpm-plus" aria-label="Increase BPM">+</button>
+                    </div>
+
+                    <div class="slider-container">
+                        <label for="bpm-slider" class="visually-hidden">Adjust Tempo</label>
+                        <input type="range" id="bpm-slider" min="40" max="240" step="1" value="120">
+                    </div>
+
+                    <div class="metronome-controls">
+                        <button id="play-pause-btn" class="primary-btn">Start</button>
+                        <button id="tap-tempo-btn" class="secondary-btn">Tap Tempo</button>
+                    </div>
+
+                    <div class="time-sig-selector">
+                        <label for="time-signature">Time Signature:</label>
+                        <select id="time-signature">
+                            <option value="4">4/4</option>
+                            <option value="3">3/4</option>
+                            <option value="2">2/4</option>
+                            <option value="6">6/8</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="tuner.js"></script>
+    <script src="chords.js"></script>
+    <script src="metronome.js"></script>
+</body>
+
+</html>
